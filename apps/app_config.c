@@ -34,7 +34,7 @@ int app_config_load_default(AppConfig *cfg)
     cfg->bitrate = 2000000;
     cfg->v4l2_fourcc = 0;
 
-    cfg->audio_device = "hw:0.0";
+    cfg->audio_device = "hw:0,0";
     cfg->sample_rate = 48000;
     cfg->channels = 2;
     cfg->audio_chunks_ms = 20;

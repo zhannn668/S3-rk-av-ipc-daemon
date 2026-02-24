@@ -297,6 +297,17 @@ int v4l2_capture_qbuf(V4L2Capture *cap, int index)
     return 0;
 }
 
+int v4l2_capture_stop(V4L2Capture *cap)
+{
+    if (!cap || cap->fd < 0) return -1;
+    enum v4l2_buf_type type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
+    if (xioctl(cap->fd, VIDIOC_STREAMOFF, &type) < 0) {
+        LOGE("[%s] STREAMOFF failed: %s", TAG, strerror(errno));
+        return -1;
+    }
+    return 0;
+}
+
 void v4l2_capture_close(V4L2Capture *cap)
 {
     if (!cap) return;
