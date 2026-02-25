@@ -5,20 +5,20 @@
 void av_stats_init(AvStats *s)
 {
     if (!s) return;
-    atomic_store(&s->video_frames, 0);
-    atomic_store(&s->enc_bytes, 0);
-    atomic_store(&s->audio_chunks, 0);
-    atomic_store(&s->drop_count, 0);
+    rkav_atomic_store_u64(&s->video_frames, 0);
+    rkav_atomic_store_u64(&s->enc_bytes, 0);
+    rkav_atomic_store_u64(&s->audio_chunks, 0);
+    rkav_atomic_store_u64(&s->drop_count, 0);
 }
 
 void av_stats_tick_print(AvStats *s)
 {
     if(!s) return;
 
-    uint64_t frames = atomic_exchange(&s->video_frames, 0);
-    uint64_t bytes = atomic_exchange(&s->enc_bytes, 0);
-    uint64_t achk = atomic_exchange(&s->audio_chunks, 0);
-    uint64_t drops = atomic_exchange(&s->drop_count, 0);
+    uint64_t frames = rkav_atomic_exchange_u64(&s->video_frames, 0);
+    uint64_t bytes  = rkav_atomic_exchange_u64(&s->enc_bytes, 0);
+    uint64_t achk   = rkav_atomic_exchange_u64(&s->audio_chunks, 0);
+    uint64_t drops  = rkav_atomic_exchange_u64(&s->drop_count, 0);
 
     uint64_t kbps = (bytes * 8) / 1000; // convert to kbps
 

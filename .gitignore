@@ -1,0 +1,19 @@
+# 编译产物
+build/
+build_host/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# 输出文件
+*.h264
+*.pcm
+*.mp4
+*.wav
+
+# OS 文件
+.DS_Store
+Thumbs.db

@@ -36,5 +36,6 @@ int  v4l2_capture_start(V4L2Capture *cap);
 int  v4l2_capture_dqbuf(V4L2Capture *cap, int *index,
                         void **data, size_t *length);
 int  v4l2_capture_qbuf (V4L2Capture *cap, int index);
+int  v4l2_capture_stop (V4L2Capture *cap);
 void v4l2_capture_dump_format(V4L2Capture *cap);
 void v4l2_capture_close(V4L2Capture *cap);
